@@ -1,0 +1,85 @@
+﻿BÁO CÁO KẾT QUẢ CNN #2 - FAIRFACE
+=================================
+
+1. THÔNG TIN DỮ LIỆU
+
+- Dataset: FairFace
+- Số ảnh: 600
+- Male: 300
+- Female: 300
+- Kích thước ảnh: 64x64 pixels
+- Tập train: 480 ảnh (80%)
+- Tập validation: 120 ảnh (20%)
+- Batch size: 16
+- Số lớp phân loại: 2
+
+2. KẾT QUẢ CÁC LẦN THỰC NGHIỆM
+
+CNN Baseline:
+- Accuracy: 63.33%
+- Dự đoán đúng: 76/120
+- Dự đoán sai: 44/120
+
+CNN + Data Augmentation:
+- Accuracy: 65.00%
+- Dự đoán đúng: 78/120
+- Dự đoán sai: 42/120
+
+CNN + Data Augmentation + Dropout:
+- Accuracy: 67.50%
+- Dự đoán đúng: 81/120
+- Dự đoán sai: 39/120
+- Best Epoch: 14
+- Best Validation Loss: 0.5659
+
+CNN Final:
+- Accuracy: 68.33%
+- Dự đoán đúng: 82/120
+- Dự đoán sai: 38/120
+- Best Epoch: 10
+- Best Validation Loss: 0.6107
+
+3. CONFUSION MATRIX - MÔ HÌNH FINAL
+
+                  Dự đoán Male   Dự đoán Female
+Thực tế Male           56               7
+Thực tế Female         31              26
+
+4. CÁC CHỈ SỐ ĐÁNH GIÁ - MÔ HÌNH FINAL
+
+Male:
+- Precision: 64.37%
+- Recall: 88.89%
+- F1-score: 74.67%
+
+Female:
+- Precision: 78.79%
+- Recall: 45.61%
+- F1-score: 57.78%
+
+5. NHẬN XÉT
+
+- CNN Final đạt Accuracy 68.33%, cao nhất trong bốn phiên bản đã thực nghiệm.
+- Accuracy của CNN Final cao hơn CNN Baseline 5.00 điểm phần trăm.
+- So với mô hình Data Augmentation + Dropout, CNN Final cao hơn 0.83 điểm phần trăm.
+- CNN Final dự đoán đúng 82/120 ảnh validation.
+- Tuy nhiên, Recall của lớp Female chỉ đạt 45.61%, cho thấy mô hình còn gặp khó khăn khi phân loại lớp này.
+- Ma trận nhầm lẫn cho thấy mô hình có xu hướng dự đoán nhãn Male nhiều hơn.
+- Mô hình Data Augmentation + Dropout có Accuracy thấp hơn một chút nhưng các chỉ số giữa hai lớp cân bằng hơn.
+
+6. LƯU Ý
+- Các kết quả được tính trên tập validation.
+- Tập validation chưa phải tập test độc lập.
+- Tiêu chí lưu checkpoint là Validation Loss thấp nhất.
+- Mô hình Dropout được lưu tại Epoch 14.
+- Validation Loss tốt nhất của Dropout: 0.5659.
+- Mô hình Final được lưu tại Epoch 10.
+- Validation Loss tốt nhất của Final: 0.6107.
+- Kết quả có thể thay đổi khi huấn luyện lại do quá trình khởi tạo trọng số và các phép biến đổi dữ liệu ngẫu nhiên.
+
+7. MÔ HÌNH ĐƯỢC ĐỀ XUẤT
+
+- Tên file: gender_cnn_final.pth
+- Lý do: Đạt Accuracy Validation cao nhất (68.33%) trong bốn phiên bản đã thực nghiệm.
+- Đây là checkpoint được sử dụng thống nhất trong train.py, evaluate.py và predict.py.
+- Nếu ưu tiên khả năng phân loại cân bằng giữa hai lớp, có thể cân nhắc mô hình gender_cnn_dropout.pth.
